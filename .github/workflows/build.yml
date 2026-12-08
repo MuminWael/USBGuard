@@ -31,7 +31,7 @@ jobs:
 
     - name: Build USBGuardSetPassword.exe (password setter)
       # بناء أداة تغيير الباسورد في ملف منفصل
-      run: pyinstaller --onefile --noconsole --name USBGuardSetPassword set_password.py
+      run: pyinstaller --onefile --name USBGuardSetPassword set_password.py
 
     - name: Upload EXE artifacts
       uses: actions/upload-artifact@v4
