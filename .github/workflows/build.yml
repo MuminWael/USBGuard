@@ -25,9 +25,7 @@ jobs:
           pip install pyinstaller
 
       - name: Build USBGuard.exe (main tool)
-        run: |
-          pyinstaller --onefile --noconsole --name USBGuard --add-data "config.json;." ^
-            --hidden-import tkinter ^
+        run: pyinstaller --onefile --noconsole --name USBGuard --add-data "config.json;." --hidden-import tkinter --hidden-import win32timezone main.py
             --hidden-import win32timezone ^
             --hidden-import wmi ^
             --hidden-import pywintypes ^
