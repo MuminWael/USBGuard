@@ -1,0 +1,43 @@
+name: Build USBGuard Windows EXE
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+        cache: 'pip' # إضافة كاش لتسريع عمليات البناء القادمة
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pyinstaller
+        pip install -r requirements.txt
+
+    - name: Build USBGuard.exe (main tool)
+      # نضع الأمر في سطر واحد لتجنب أي مشاكل مع PowerShell
+      run: pyinstaller --onefile --noconsole --name USBGuard --hidden-import tkinter --hidden-import win32timezone --hidden-import wmi --hidden-import pywintypes main.py
+
+    - name: Build USBGuardSetPassword.exe (password setter)
+      # بناء أداة تغيير الباسورد في ملف منفصل
+      run: pyinstaller --onefile --name USBGuardSetPassword set_password.py
+
+    - name: Upload EXE artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: USBGuard-Windows-Build
+        # نرفع ملفات exe فقط
+        path: |
+          dist/USBGuard.exe
+          dist/USBGuardSetPassword.exe
