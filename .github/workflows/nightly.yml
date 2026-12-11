@@ -1,0 +1,12 @@
+name: Nightly check
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Nightly job ran at $(date -u)"
